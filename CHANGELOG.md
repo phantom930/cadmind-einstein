@@ -7,6 +7,13 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The README's module table names the validators' judge prompt as `judge_prompt_1.3f.md` (it named 1.3b) and lists
+  the modules it was missing: `answers.py`, `style.py`, `archive.py`, `self_review.py`, `miner_bundle.py` and
+  `auto_update.py`. Its OpenRouter example uses the default judge, `--judge 1.3f` (it used 1.3b), and
+  `judge.for_validator`'s docstring says what it accepts: any released judge that is not a `-tools` one.
+
 ## [0.6.32] - 2026-12-01
 
 ### Changed

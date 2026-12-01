@@ -245,7 +245,7 @@ cadmind-einstein --state-dir ~/.local/share/cadmind-einstein \
   `--review-usd-per-mtok-in/out/cached` (the provider's prices). On OpenRouter the cap counts the dollars OpenRouter
   reports for each request (`usage.cost`); the prices are the fallback for a reply without one. A cap with neither a
   reported cost nor prices is refused at start. Without `--review-model` deliveries are queued, not reviewed.
-  OpenRouter example: `--judge 1.3b --judge-backend openrouter --review-model openai:anthropic/claude-opus-5.5
+  OpenRouter example: `--judge 1.3f --judge-backend openrouter --review-model openai:anthropic/claude-opus-5.5
   --review-key-file K --review-effort high --review-samples 1 --review-daily-usd 40`.
 
 ### Approving miners
@@ -574,14 +574,17 @@ still checked.
 | `cadmind_einstein/desk.py` | the job desk: claim, route, accept, deadlines, gate, reassignment, job endings, admission, abuse disables |
 | `cadmind_einstein/scoring.py` | per-job points (rating and weight), dated point changes, the rating, 7-day weights, the vector, hourly reports; `cadmind-recompute` (the auditor) |
 | `cadmind_einstein/improvement.py` | improvement jobs: the judge's filter on a try, the offer to the platform, the try's outcome |
+| `cadmind_einstein/answers.py` | the gate's check that every client answer that arrived before the hand-over is recorded in the delivered project |
+| `cadmind_einstein/style.py` | a style round's gate: the delivered project kept the settled contract it began from |
 | `cadmind_einstein/stats.py` | miner stats (24 h, 7 days, lifetime; the daily rollup), the leaderboard; `cadmind-miner-stats` |
 | `cadmind_einstein/review.py` | the review bundle and its checks, the signed vote (v2, and v1 still in the window), the average; `cadmind-review` |
-| `cadmind_einstein/judge.py` | the device judge: one prompt per version (`judge_prompt_1.3b.md` is the validators'), four modes, versions 1.2b, 1.3, 1.3b and their -tools variants, strict replies, the digest, the subscription transport; `cadmind-judge` |
+| `cadmind_einstein/judge.py` | the device judge: one prompt per version (`judge_prompt_1.3f.md` is the validators'), four modes, versions 1.2b, 1.3 and 1.3b to 1.3f and their -tools variants, strict replies, the digest, the subscription transport; `cadmind-judge` |
 | `cadmind_einstein/judge_tools.py` | the tools judge's read-only instruments (the proxy and the MCP server) |
 | `cadmind_einstein/judge_workspace.py` | a delivered project loaded into a Watt workspace for the tools judge (our pipeline only) |
 | `cadmind_einstein/votes.py` | our validator's votes: the review queue, counted/shadow, signed votes, their report section |
 | `cadmind_einstein/models.py` | the review model by configuration (Anthropic or OpenAI SDK) and the daily spend cap |
 | `cadmind_einstein/calibration.py` | the calibration set and the go/no-go |
+| `cadmind_einstein/archive.py` | the calibration archive: each job's judge words, model calls and attempts, kept past the 7-day window; never served |
 | `cadmind_einstein/chain.py` | metagraph reads, stake dominance, weights within the rate limit, report commitments (bittensor 11) |
 | `cadmind_einstein/service.py` | the validator's HTTP face (stdlib `http.server`), hardened before any body is read |
 | `cadmind_einstein/platform.py` | the validator's client of the platform's agent and queue APIs |
@@ -589,6 +592,9 @@ still checked.
 | `cadmind_einstein/store.py` | durable state: one SQLite file (WAL), one transaction per desk mutation |
 | `cadmind_einstein/agent_miner.py` | `cadmind-einstein-miner`: reference miner running an agent CLI over the Watt MCP server |
 | `cadmind_einstein/fetch_mcp.py` | `cadmind-einstein-fetch-mcp`: the miner's local fetch tool (stdio MCP), a fenced download uploaded to the job workspace |
+| `cadmind_einstein/self_review.py` | the reference miner's self-review round (`--self-review on`, off by default): the validators' judge on the built device before the submit, its upheld points sent back to the builder |
+| `cadmind_einstein/miner_bundle.py` | the reference miner's own review bundle for the self-review, drawn from the workspace export |
+| `cadmind_einstein/auto_update.py` | the reference miner's auto-update: a newer release tag is applied between jobs, never during one |
 | `cadmind_einstein/cli.py` | the shared Bittensor-style flags and logging setup |
 | `cadmind_einstein/version.py` | the spec version and the release check |
 | `cadmind_einstein/onboarding.py` | `cadmind-einstein-operator`: list, approve, refuse and revoke miners; lift a disable |

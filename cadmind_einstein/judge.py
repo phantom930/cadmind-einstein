@@ -277,8 +277,9 @@ class ValidatorJudgeError(ValueError):
 
 
 def for_validator(version: str) -> Version:
-    """The version a validator votes with: ``1.2b`` only. The tools version is refused, with
-    why."""
+    """The version a validator votes with: any released version that is not a ``-tools`` one
+    (:data:`VALIDATOR_VERSION` by default; the older ones are kept to roll back to). An unknown,
+    unreleased or tools version is refused, with why."""
     if version not in VERSIONS:
         raise ValidatorJudgeError(
             f"no judge version {version!r}; the versions are {', '.join(VERSIONS)}"
